@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinGuard+ - Smart Finance Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
+            min-height: 100vh;
+            color: white;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        @keyframes blob {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(20px, -30px) scale(1.1); }
+            50% { transform: translate(-10px, 20px) scale(0.9); }
+            75% { transform: translate(30px, 10px) scale(1.05); }
+        }
+        
+        .blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.2;
+            animation: blob 7s infinite;
+            pointer-events: none;
+        }
+        
+        .blob1 {
+            background: #3b82f6;
+            top: 0;
+            left: 25%;
+        }
+        
+        .blob2 {
+            background: #a855f7;
+            top: 0;
+            right: 25%;
+            animation-delay: 2s;
+        }
+        
+        .blob3 {
+            background: #ec4899;
+            bottom: 0;
+            left: 33%;
+            animation-delay: 4s;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .logo-text h1 {
+            font-size: 24px;
+            background: linear-gradient(135deg, white, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-text p {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .live-indicator {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+        }
+        
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            height: fit-content;
+        }
+        
+        .nav-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            color: #9ca3af;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+            transform: scale(1.05);
+        }
+        
+        .quick-stats {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .quick-stats h4 {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 15px;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        
+        .stat-label {
+            color: #9ca3af;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+        }
+        
+        .content-area {
+            min-height: 500px;
+        }
+        
+        .module {
+            display: none;
+        }
+        
+        .module.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .balance-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(6, 182, 212, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .savings-card {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.9), rgba(16, 185, 129, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .investment-card {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.9), rgba(236, 72, 153, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .card-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .edit-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        
+        .edit-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .card-footer {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .input, .select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .input:focus, .select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .select option {
+            background: #1e293b;
+            color: white;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #ec4899);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-danger:hover {
+            transform: scale(1.05);
+        }
+        
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .item-icon {
+            font-size: 32px;
+        }
+        
+        .item-details h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .item-details p {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+        
+        .item-amount {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .amount-negative {
+            color: #f87171;
+        }
+        
+        .amount-positive {
+            color: #34d399;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(59, 130, 246, 0.2);
+            color: #93c5fd;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .alert-box {
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .alert-warning {
+            background: rgba(234, 179, 8, 0.1);
+            border: 1px solid rgba(234, 179, 8, 0.3);
+        }
+        
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .alert-success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+        
+        .alert-icon {
+            font-size: 28px;
+        }
+        
+        .alert-content h4 {
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .alert-content p {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script>
+        // Global SSE connection to prevent multiple connections
+        let sseConnection = null;
+        let sseEventCounter = 0;
+        let isConnecting = false;
+
+        // Live SSE connection to backend
+        function connectSse() {
+            // Prevent multiple connections
+            if (isConnecting || (sseConnection && sseConnection.readyState === EventSource.CONNECTING)) {
+                console.log('⚠️ SSE connection already in progress, skipping...');
+                return;
+            }
+            
+            // Close existing connection if any
+            if (sseConnection) {
+                sseConnection.close();
+            }
+            
+            isConnecting = true;
+
+            const liveDot = document.querySelector('.live-dot');
+            const liveText = document.querySelector('.live-indicator span');
+            try {
+                sseConnection = new EventSource('/api/inputs/stream');
+                console.log('🔌 SSE Connection established');
+                
+                sseConnection.addEventListener('init', () => {
+                    liveDot.style.background = '#10b981';
+                    liveText.textContent = 'Live';
+                    isConnecting = false;
+                    console.log('✅ SSE Connection initialized');
+                });
+                sseConnection.addEventListener('new-record', (e) => {
+                    const rec = JSON.parse(e.data);
+                    console.log('🔔 New record from server:', rec);
+                });
+                sseConnection.addEventListener('new-expense', (e) => {
+                    const rec = JSON.parse(e.data);
+                    console.log('💰 New expense from SSE:', rec);
+                    addExpenseRow(rec);
+                });
+                sseConnection.addEventListener('new-investment', (e) => {
+                    sseEventCounter++;
+                    const rec = JSON.parse(e.data);
+                    console.log(`📈 New investment from SSE (Event #${sseEventCounter}):`, rec);
+                    console.log('📊 Current investments before SSE add:', data.userInvestments.length);
+                    addInvestmentRow(rec);
+                });
+                sseConnection.addEventListener('expense-deleted', (e) => {
+                    const id = JSON.parse(e.data);
+                    console.log('🗑️ Expense deleted from SSE:', id);
+                    removeExpenseFromUI(id);
+                });
+                sseConnection.addEventListener('investment-deleted', (e) => {
+                    const id = JSON.parse(e.data);
+                    console.log('🗑️ Investment deleted from SSE:', id);
+                    removeInvestmentFromUI(id);
+                });
+                sseConnection.onerror = () => {
+                    liveDot.style.background = '#f59e0b';
+                    liveText.textContent = 'Reconnecting…';
+                    isConnecting = false;
+                    console.warn('⚠️ SSE Connection error');
+                };
+            } catch (error) {
+                liveDot.style.background = '#ef4444';
+                liveText.textContent = 'Offline';
+                console.error('❌ SSE Connection failed:', error);
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Animated Background Blobs -->
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">🛡️</div>
+                <div class="logo-text">
+                    <h1>FinGuard+</h1>
+                    <p>Smart Finance Management</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="live-indicator">
+                    <div class="live-dot"></div>
+                    <span>Live</span>
+                </div>
+                <button class="btn" id="hideBalanceBtn">👁️</button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <nav>
+                    <button class="nav-btn active" onclick="showModule('dashboard')" id="btn-dashboard">
+                        <span>🏠</span> Dashboard
+                    </button>
+                    <button class="nav-btn" onclick="showModule('expenses')" id="btn-expenses">
+                        <span>📊</span> Expenses
+                    </button>
+                    <button class="nav-btn" onclick="showModule('investments')" id="btn-investments">
+                        <span>📈</span> Investments
+                    </button>
+                    <button class="nav-btn" onclick="showModule('savings')" id="btn-savings">
+                        <span>🐷</span> Savings
+                    </button>
+                    <button class="nav-btn" onclick="showModule('risk')" id="btn-risk">
+                        <span>⚠️</span> Risk Alert
+                    </button>
+                </nav>
+                
+                <div class="quick-stats">
+                    <h4>Quick Stats</h4>
+                    <div class="stat-row">
+                        <span class="stat-label">Net Worth</span>
+                        <span class="stat-value" id="netWorth" style="color: #34d399;">₹83,450</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Risk Level</span>
+                        <span class="stat-value" id="riskLevel" style="color: #34d399;">Safe</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Module -->
+                <div id="module-dashboard" class="module active">
+                    <div class="glass-card">
+                        <h2 style="font-size: 32px; margin-bottom: 10px;">Welcome back! 👋</h2>
+                        <p style="color: #9ca3af;">Here's your financial overview</p>
+                    </div>
+                    
+                    <div class="card-grid">
+                        <div class="glass-card balance-card">
+                            <div class="card-label">💳 Current Balance</div>
+                            <div class="card-value">
+                                <span id="balanceDisplay">₹25,480</span>
+                                <button class="edit-btn" onclick="editBalance()">✏️</button>
+                            </div>
+                            <div class="card-footer">+2.5% this week</div>
+                        </div>
+                        
+                        <div class="glass-card savings-card">
+                            <div class="card-label">🐷 Total Savings</div>
+                            <div class="card-value" id="savingsDisplay">₹15,670</div>
+                            <div class="card-footer">+₹2,340 this month</div>
+                        </div>
+                        
+                        <div class="glass-card investment-card">
+                            <div class="card-label">📈 Investments</div>
+                            <div class="card-value" id="investmentsDisplay">₹42,300</div>
+                            <div class="card-footer">+12.5% returns</div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card">
+                        <h3 style="font-size: 20px; margin-bottom: 20px;">Financial Health</h3>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                            <span>Risk Score</span>
+                            <span id="riskScore" style="font-size: 18px; font-weight: bold; color: #34d399;">Safe</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="riskBar" style="width: 80%;"></div>
+                        </div>
+                        <p style="margin-top: 15px; color: #9ca3af;">✅ Your finances are in great shape!</p>
+                    </div>
+                </div>
+                
+                <!-- Expenses Module -->
+                <div id="module-expenses" class="module">
+                    <div class="glass-card">
+                        <h3 style="font-size: 20px; margin-bottom: 20px;">Add New Expense</h3>
+                        <div class="form-grid">
+                            <input type="number" id="expenseAmount" placeholder="Amount (₹)" class="input">
+                            <select id="expenseCategory" class="select">
+                                <option value="Food">🍔 Food</option>
+                                <option value="Transport">🚗 Transport</option>
+                                <option value="Bills">⚡ Bills</option>
+                                <option value="Shopping">🛍️ Shopping</option>
+                                <option value="Entertainment">🎮 Entertainment</option>
+                            </select>
+                            <input type="text" id="expenseDescription" placeholder="Description" class="input">
+                            <button class="btn-primary" onclick="addExpense()">Add Expense</button>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card">
+                        <h3 style="font-size: 20px; margin-bottom: 20px;">Recent Transactions</h3>
+                        <div id="expensesList" class="item-list"></div>
+                    </div>
+                </div>
+                
+                <!-- Investments Module -->
+                <div id="module-investments" class="module">
+                    <div class="glass-card">
+                        <h3 style="font-size: 20px; margin-bottom: 20px;">Add New Investment</h3>
+                        <div class="form-grid">
+                            <input type="text" id="investmentName" placeholder="Investment Name" class="input">
+                            <input type="number" id="investmentAmount" placeholder="Amount (₹)" class="input">
+                            <input type="number" id="investmentReturn" placeholder="Return %" class="input">
+                            <select id="investmentType" class="select">
+                                <option value="Mutual Funds">Mutual Funds</option>
+                                <option value="Fixed Deposits">Fixed Deposits</option>
+                                <option value="Stocks">Stocks</option>
+                                <option value="Bonds">Bonds</option>
+                                <option value="Gold">Gold</option>
+                            </select>
+                            <button class="btn-primary" onclick="addInvestment()">Add Investment</button>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card">
+                        <h3 style="font-size: 20px; margin-bottom: 20px;">Your Portfolio</h3>
+                        <div id="investmentsList" class="item-list"></div>
+                    </div>
+                </div>
+                
+                <!-- Savings Module -->
+                <div id="module-savings" class="module">
+                    <div class="glass-card savings-card">
+                        <h3 style="font-size: 24px; margin-bottom: 10px;">Total Savings</h3>
+                        <div style="font-size: 40px; font-weight: bold; margin-bottom: 10px;">₹15,670</div>
+                        <div>+₹2,340 this month</div>
+                    </div>
+                    
+                    <div class="glass-card">
+                        <h3 style="font-size: 20px; margin-bottom: 20px;">Savings Goals</h3>
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; justify-between; margin-bottom: 10px;">
+                                <h4>🛡️ Emergency Fund</h4>
+                                <span style="color: #9ca3af;">₹12,000 / ₹50,000</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 24%; background: linear-gradient(90deg, #3b82f6, #06b6d4);"></div>
+                            </div>
+                            <p style="font-size: 12px; color: #9ca3af; margin-top: 5px;">24% complete</p>
+                        </div>
+                        
+                        <div>
+                            <div style="display: flex; justify-between; margin-bottom: 10px;">
+                                <h4>✈️ Vacation Fund</h4>
+                                <span style="color: #9ca3af;">₹25,000 / ₹80,000</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 31%; background: linear-gradient(90deg, #8b5cf6, #ec4899);"></div>
+                            </div>
+                            <p style="font-size: 12px; color: #9ca3af; margin-top: 5px;">31% complete</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Risk Alert Module -->
+                <div id="module-risk" class="module">
+                    <div class="glass-card">
+                        <h3 style="font-size: 20px; margin-bottom: 20px;">⚠️ Financial Risk Analysis</h3>
+                        <div class="card-grid" style="grid-template-columns: repeat(3, 1fr);">
+                            <div style="background: rgba(59, 130, 246, 0.2); padding: 20px; border-radius: 15px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                                <p style="font-size: 14px; color: #93c5fd; margin-bottom: 5px;">Balance Trend</p>
+                                <p style="font-size: 24px; font-weight: bold; margin-bottom: 5px;">Stable</p>
+                                <p style="font-size: 12px; color: #93c5fd;">Last 30 days</p>
+                            </div>
+                            <div style="background: rgba(234, 179, 8, 0.2); padding: 20px; border-radius: 15px; border: 1px solid rgba(234, 179, 8, 0.3);">
+                                <p style="font-size: 14px; color: #fcd34d; margin-bottom: 5px;">Spending</p>
+                                <p style="font-size: 24px; font-weight: bold; margin-bottom: 5px;">Moderate</p>
+                                <p style="font-size: 12px; color: #fcd34d;">Above average</p>
+                            </div>
+                            <div style="background: rgba(34, 197, 94, 0.2); padding: 20px; border-radius: 15px; border: 1px solid rgba(34, 197, 94, 0.3);">
+                                <p style="font-size: 14px; color: #6ee7b7; margin-bottom: 5px;">Overall Risk</p>
+                                <p style="font-size: 24px; font-weight: bold; margin-bottom: 5px;">Safe</p>
+                                <p style="font-size: 12px; color: #6ee7b7;">Healthy status</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card">
+                        <h3 style="font-size: 20px; margin-bottom: 20px;">Smart Alerts</h3>
+                        <div class="alert-box alert-warning">
+                            <div class="alert-icon">⚠️</div>
+                            <div class="alert-content">
+                                <h4 style="color: #fcd34d;">High Spending Alert</h4>
+                                <p>You've spent 80% of your budget. Consider reducing expenses.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="alert-box alert-info">
+                            <div class="alert-icon">💡</div>
+                            <div class="alert-content">
+                                <h4 style="color: #93c5fd;">Bill Reminder</h4>
+                                <p>Credit card payment of ₹4,500 due in 3 days.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="alert-box alert-success">
+                            <div class="alert-icon">✅</div>
+                            <div class="alert-content">
+                                <h4 style="color: #6ee7b7;">Great Job!</h4>
+                                <p>Your emergency fund is growing steadily!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>💾 Data saved in browser • Built with HTML, CSS & JavaScript</p>
+            <p>Ready to connect to Java Spring Boot backend!</p>
+        </div>
+    </div>
+    
+    <script>
+        // Data Storage (start empty to avoid ID collisions with backend)
+        let data = {
+            balance: 25480,
+            savings: 15670,
+            investments: 0,
+            hideBalance: false,
+            expenses: [],
+            userInvestments: []
+        };
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('finguardData');
+            if (saved) {
+                data = JSON.parse(saved);
+                // Ensure balance is visible by default
+                data.hideBalance = false;
+            }
+            updateUI();
+        }
+        // Load existing records from backend (avoids collisions with demo data)
+        async function loadFromBackend() {
+            try {
+                const [expenses, investments] = await Promise.all([
+                    fetch('/api/expenses').then(r => r.json()),
+                    fetch('/api/investments').then(r => r.json())
+                ]);
+                data.expenses = expenses.map(e => ({ id: e.id, amount: e.amount, category: e.category, description: e.description, date: e.date }));
+                data.userInvestments = investments.map(i => ({ id: i.id, name: i.name, amount: i.amount, return: i.returnPercent || 0, type: i.type || '' }));
+                data.investments = data.userInvestments.reduce((sum, inv) => sum + inv.amount, 0);
+                saveData();
+                updateUI();
+            } catch (e) {
+                console.warn('Failed to load existing records from backend', e);
+            }
+        }
+
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('finguardData', JSON.stringify(data));
+        }
+
+        // Update UI
+        function updateUI() {
+            document.getElementById('balanceDisplay').textContent = data.hideBalance ? '••••••' : `₹${data.balance.toLocaleString()}`;
+            document.getElementById('savingsDisplay').textContent = `₹${data.savings.toLocaleString()}`;
+            document.getElementById('investmentsDisplay').textContent = `₹${data.investments.toLocaleString()}`;
+            
+            // Fix: Calculate net worth correctly
+            const netWorth = data.balance + data.savings + data.investments;
+            document.getElementById('netWorth').textContent = `₹${netWorth.toLocaleString()}`;
+            
+            updateRiskScore();
+            renderExpenses();
+            renderInvestments();
+        }
+
+        // Update risk score
+        function updateRiskScore() {
+            const riskScore = data.balance > 20000 ? 'Safe' : data.balance > 10000 ? 'Moderate' : 'Risky';
+            const riskColor = riskScore === 'Safe' ? '#34d399' : riskScore === 'Moderate' ? '#fcd34d' : '#f87171';
+            const riskWidth = riskScore === 'Safe' ? '80%' : riskScore === 'Moderate' ? '60%' : '40%';
+            
+            document.getElementById('riskLevel').style.color = riskColor;
+            document.getElementById('riskLevel').textContent = riskScore;
+            document.getElementById('riskScore').style.color = riskColor;
+            document.getElementById('riskScore').textContent = riskScore;
+            document.getElementById('riskBar').style.width = riskWidth;
+        }
+
+        // Show module
+        function showModule(moduleName) {
+            // Hide all modules
+            document.querySelectorAll('.module').forEach(module => {
+                module.classList.remove('active');
+            });
+            
+            // Show selected module
+            document.getElementById(`module-${moduleName}`).classList.add('active');
+            
+            // Update button styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(`btn-${moduleName}`).classList.add('active');
+        }
+
+        // Toggle hide balance
+        document.getElementById('hideBalanceBtn').addEventListener('click', function() {
+            data.hideBalance = !data.hideBalance;
+            saveData();
+            updateUI();
+        });
+
+        // Edit balance
+        function editBalance() {
+            const newBalance = prompt('Enter new balance:', data.balance);
+            if (newBalance !== null && !isNaN(newBalance)) {
+                data.balance = parseFloat(newBalance);
+                saveData();
+                updateUI();
+            }
+        }
+
+        // Helper: send to backend inputs API
+        async function sendToBackend(name, amount) {
+            try {
+                await fetch('/api/inputs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, amount })
+                });
+            } catch (e) {
+                console.warn('Backend not reachable, change will be local only.', e);
+            }
+        }
+
+        // Add expense
+        async function addExpense() {
+            const amount = document.getElementById('expenseAmount').value;
+            const category = document.getElementById('expenseCategory').value;
+            const description = document.getElementById('expenseDescription').value;
+            
+            if (amount && description) {
+                // Clear inputs first
+                document.getElementById('expenseAmount').value = '';
+                document.getElementById('expenseDescription').value = '';
+                
+                // Only send to backend - let SSE events handle UI updates
+                try {
+                    await fetch('/api/expenses', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ amount: parseFloat(amount), category, description, date: new Date().toISOString().split('T')[0] })
+                    });
+                    alert('✅ Expense added successfully!');
+                } catch (e) { 
+                    console.warn('Failed to persist expense', e);
+                    alert('❌ Failed to add expense. Please try again.');
+                }
+            } else {
+                alert('⚠️ Please fill in all fields');
+            }
+        }
+
+        // Render expenses
+        function renderExpenses() {
+            const list = document.getElementById('expensesList');
+            list.innerHTML = '';
+            
+            const categoryEmojis = {
+                'Food': '🍔',
+                'Transport': '🚗',
+                'Bills': '⚡',
+                'Shopping': '🛍️',
+                'Entertainment': '🎮'
+            };
+            
+            if (data.expenses.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #9ca3af; padding: 40px;">No expenses yet. Add your first expense above!</p>';
+                return;
+            }
+            
+            data.expenses.forEach(expense => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.innerHTML = `
+                    <div class="item-left">
+                        <div class="item-icon">${categoryEmojis[expense.category] || '💰'}</div>
+                        <div class="item-details">
+                            <h4>${expense.description}</h4>
+                            <p>${expense.category} • ${expense.date}</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div class="item-amount amount-negative">-₹${expense.amount.toLocaleString()}</div>
+                        <button class="btn-danger" onclick="removeExpense(${expense.id})">🗑️ Remove</button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        // Add newly received expense (SSE) to the UI and local state
+        function addExpenseRow(rec) {
+            console.log('💰 Adding expense from SSE:', rec);
+            console.log('📊 Current expenses before add:', data.expenses.length);
+            
+            // Check if expense already exists
+            const existingExpense = data.expenses.find(exp => exp.id === rec.id);
+            if (existingExpense) {
+                console.warn('⚠️ Expense already exists, skipping duplicate:', rec.id);
+                return;
+            }
+            
+            data.expenses.unshift({
+                id: rec.id,
+                amount: rec.amount,
+                category: rec.category,
+                description: rec.description,
+                date: rec.date
+            });
+            data.balance -= rec.amount; // Deduct from balance
+            saveData();
+            updateUI(); // Use updateUI to refresh all displays
+            
+            console.log('📊 Current expenses after add:', data.expenses.length);
+        }
+
+        // Add investment
+        async function addInvestment() {
+            const name = document.getElementById('investmentName').value;
+            const amount = document.getElementById('investmentAmount').value;
+            const returnRate = document.getElementById('investmentReturn').value;
+            const type = document.getElementById('investmentType').value;
+            
+            if (name && amount) {
+                // Clear inputs first
+                document.getElementById('investmentName').value = '';
+                document.getElementById('investmentAmount').value = '';
+                document.getElementById('investmentReturn').value = '';
+                
+                // Only send to backend - let SSE events handle UI updates
+                try {
+                    await fetch('/api/investments', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, amount: parseFloat(amount), returnPercent: parseFloat(returnRate) || 0, type })
+                    });
+                    alert('✅ Investment added successfully!');
+                } catch (e) { 
+                    console.warn('Failed to persist investment', e);
+                    alert('❌ Failed to add investment. Please try again.');
+                }
+            } else {
+                alert('⚠️ Please fill in required fields');
+            }
+        }
+
+        // Remove expense (let SSE update UI for consistency)
+        async function removeExpense(id) {
+            const expense = data.expenses.find(exp => exp.id === id);
+            if (expense && confirm('Are you sure you want to remove this expense?')) {
+                try {
+                    const res = await fetch(`/api/expenses/${id}`, { method: 'DELETE' });
+                    if (res.ok) {
+                        // UI will be updated by SSE 'expense-deleted'
+                        return;
+                    }
+                    if (res.status === 404) {
+                        console.warn('Expense not found in DB (already deleted). Syncing UI.');
+                        removeExpenseFromUI(id);
+                        return;
+                    }
+                    const text = await res.text();
+                    throw new Error(`Delete failed: ${res.status} ${text}`);
+                } catch (e) {
+                    console.warn('Failed to delete expense', e);
+                    alert('Failed to delete expense. Please try again.');
+                }
+            }
+        }
+
+        // Remove investment (let SSE update UI for consistency)
+        async function removeInvestment(id) {
+            const investment = data.userInvestments.find(inv => inv.id === id);
+            if (investment && confirm('Are you sure you want to remove this investment?')) {
+                try {
+                    const res = await fetch(`/api/investments/${id}`, { method: 'DELETE' });
+                    if (res.ok) {
+                        // UI will be updated by SSE 'investment-deleted'
+                        return;
+                    }
+                    if (res.status === 404) {
+                        console.warn('Investment not found in DB (already deleted). Syncing UI.');
+                        removeInvestmentFromUI(id);
+                        return;
+                    }
+                    const text = await res.text();
+                    throw new Error(`Delete failed: ${res.status} ${text}`);
+                } catch (e) {
+                    console.warn('Failed to delete investment', e);
+                    alert('Failed to delete investment. Please try again.');
+                }
+            }
+        }
+
+        // Remove expense from UI (SSE event)
+        function removeExpenseFromUI(id) {
+            const expense = data.expenses.find(exp => exp.id === id);
+            if (expense) {
+                data.balance += expense.amount; // Return money to balance
+            }
+            data.expenses = data.expenses.filter(exp => exp.id !== id);
+            saveData();
+            updateUI(); // Use updateUI instead of just renderExpenses
+        }
+
+        // Remove investment from UI (SSE event)
+        function removeInvestmentFromUI(id) {
+            const investment = data.userInvestments.find(inv => inv.id === id);
+            if (investment) {
+                data.balance += investment.amount; // Return money to balance
+            }
+            data.userInvestments = data.userInvestments.filter(inv => inv.id !== id);
+            data.investments = data.userInvestments.reduce((sum, inv) => sum + inv.amount, 0);
+            saveData();
+            updateUI(); // Use updateUI instead of just renderInvestments
+        }
+
+        // Render investments
+        function renderInvestments() {
+            const list = document.getElementById('investmentsList');
+            list.innerHTML = '';
+            
+            if (data.userInvestments.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #9ca3af; padding: 40px;">No investments yet. Add your first investment above!</p>';
+                return;
+            }
+            
+            data.userInvestments.forEach(investment => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.innerHTML = `
+                    <div class="item-left">
+                        <div class="item-icon">📊</div>
+                        <div class="item-details">
+                            <div style="margin-bottom: 5px;">
+                                <span class="tag">${investment.type}</span>
+                            </div>
+                            <h4>${investment.name}</h4>
+                            <p>₹${investment.amount.toLocaleString()} ${investment.return > 0 ? `• <span style="color: #34d399;">+${investment.return}%</span>` : ''}</p>
+                        </div>
+                    </div>
+                    <button class="btn-danger" onclick="removeInvestment(${investment.id})">🗑️ Remove</button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        // Add newly received investment (SSE)
+        function addInvestmentRow(rec) {
+            console.log('📈 Adding investment from SSE:', rec);
+            console.log('📊 Current investments before add:', data.userInvestments.length);
+            
+            // Check if investment already exists
+            const existingInvestment = data.userInvestments.find(inv => inv.id === rec.id);
+            if (existingInvestment) {
+                console.warn('⚠️ Investment already exists, skipping duplicate:', rec.id);
+                return;
+            }
+            
+            data.userInvestments.push({
+                id: rec.id,
+                name: rec.name,
+                amount: rec.amount,
+                return: rec.returnPercent || 0,
+                type: rec.type || ''
+            });
+            data.investments = data.userInvestments.reduce((sum, inv) => sum + inv.amount, 0);
+            data.balance -= rec.amount; // Deduct from balance
+            saveData();
+            updateUI(); // Use updateUI to refresh all displays
+            
+            console.log('📊 Current investments after add:', data.userInvestments.length);
+        }
+
+        // Auto-refresh H2 console data (for demo purposes)
+        function startH2ConsoleRefresh() {
+            setInterval(async () => {
+                try {
+                    const [expenses, investments] = await Promise.all([
+                        fetch('/api/expenses').then(r => r.json()),
+                        fetch('/api/investments').then(r => r.json())
+                    ]);
+                    console.log('📊 Live DB Status:');
+                    console.log(`💰 Expenses: ${expenses.length} records`);
+                    console.log(`📈 Investments: ${investments.length} records`);
+                    if (expenses.length > 0) {
+                        console.log('Latest expense:', expenses[0]);
+                    }
+                    if (investments.length > 0) {
+                        console.log('Latest investment:', investments[0]);
+                    }
+                } catch (e) {
+                    console.warn('Could not fetch live data:', e);
+                }
+            }, 3000); // Every 3 seconds
+        }
+
+        // Helper function to show H2 console commands
+        function showH2ConsoleCommands() {
+            console.log('🔧 H2 Console Commands:');
+            console.log('1. Open: http://localhost:8080/h2');
+            console.log('2. JDBC URL: jdbc:h2:tcp://localhost:9093/mem:finguard');
+            console.log('3. User: sa, Password: (empty)');
+            console.log('4. Run these queries to see live data:');
+            console.log('   SELECT COUNT(*) FROM expenses;');
+            console.log('   SELECT COUNT(*) FROM investments;');
+            console.log('   SELECT * FROM expenses ORDER BY id DESC;');
+            console.log('   SELECT * FROM investments ORDER BY id DESC;');
+            console.log('5. For command line access:');
+            console.log('   java -cp target/classes;target/dependency/* org.h2.tools.Shell -url jdbc:h2:tcp://localhost:9093/mem:finguard -user sa');
+        }
+
+        // Clear duplicates from data
+        function clearDuplicates() {
+            console.log('🧹 Clearing duplicates...');
+            console.log('📊 Before cleanup - Investments:', data.userInvestments.length, 'Expenses:', data.expenses.length);
+            
+            // Remove duplicate investments based on ID
+            const uniqueInvestments = [];
+            const seenIds = new Set();
+            data.userInvestments.forEach(inv => {
+                if (!seenIds.has(inv.id)) {
+                    seenIds.add(inv.id);
+                    uniqueInvestments.push(inv);
+                } else {
+                    console.warn('⚠️ Found duplicate investment:', inv.id, inv.name);
+                }
+            });
+            data.userInvestments = uniqueInvestments;
+            
+            // Remove duplicate expenses based on ID
+            const uniqueExpenses = [];
+            const seenExpenseIds = new Set();
+            data.expenses.forEach(exp => {
+                if (!seenExpenseIds.has(exp.id)) {
+                    seenExpenseIds.add(exp.id);
+                    uniqueExpenses.push(exp);
+                } else {
+                    console.warn('⚠️ Found duplicate expense:', exp.id, exp.description);
+                }
+            });
+            data.expenses = uniqueExpenses;
+            
+            // Recalculate totals
+            data.investments = data.userInvestments.reduce((sum, inv) => sum + inv.amount, 0);
+            saveData();
+            updateUI();
+            
+            console.log('📊 After cleanup - Investments:', data.userInvestments.length, 'Expenses:', data.expenses.length);
+        }
+
+        // Force clear all duplicates and reset
+        function forceClearDuplicates() {
+            console.log('🧹 Force clearing all duplicates...');
+            data.userInvestments = [];
+            data.expenses = [];
+            data.investments = 0;
+            data.balance = 25480;
+            saveData();
+            updateUI();
+            console.log('✅ All data cleared');
+        }
+
+        // Reset all data (for debugging)
+        function resetAllData() {
+            console.log('🔄 Resetting all data...');
+            data = {
+                balance: 25480,
+                savings: 15670,
+                investments: 0,
+                hideBalance: false,
+                expenses: [],
+                userInvestments: []
+            };
+            saveData();
+            updateUI();
+            console.log('✅ Data reset complete');
+        }
+
+        // Show balance function
+        function showBalance() {
+            data.hideBalance = false;
+            saveData();
+            updateUI();
+            console.log('👁️ Balance is now visible');
+        }
+
+        // Clear localStorage and reset
+        function clearStorageAndReset() {
+            localStorage.removeItem('finguardData');
+            location.reload();
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', async function() {
+            loadData();
+            await loadFromBackend();
+            connectSse();
+            startH2ConsoleRefresh();
+            showH2ConsoleCommands();
+            console.log('✅ FinGuard+ loaded successfully!');
+            console.log('💾 Your data is automatically saved to browser storage');
+            console.log('🔄 Auto-refresh enabled - check console for live DB updates');
+            console.log('🔧 Debug functions available:');
+            console.log('   - clearDuplicates() - Remove duplicate entries');
+            console.log('   - resetAllData() - Reset all data to defaults');
+        });
+    </script>
+</body>
+</html>
+
+
